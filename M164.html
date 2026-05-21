@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCore Fitness - Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-blue-800 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight">FitCore <span class="font-light italic text-blue-200 underline decoration-blue-400">Studio</span></h1>
+            <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Gruppe 1 - Projekt M164</span>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6 max-w-5xl">
+
+        <!-- Suchfunktion (Requirement: Suchfunktion) -->
+        <div class="mb-8">
+            <div class="relative group">
+                <input type="text" id="searchInput" onkeyup="searchMember()" 
+                       placeholder="Mitglieder nach Namen suchen..." 
+                       class="w-full p-4 pl-12 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-0 transition-all shadow-sm">
+                <span class="absolute left-4 top-4 text-slate-400">🔍</span>
+            </div>
+        </div>
+
+        <!-- Trainings-Erfassung (Requirement: Trainings erfassen / CRUD: Create) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-10">
+            <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                <span class="mr-2 text-blue-600">➕</span> Neues Training protokollieren
+            </h2>
+            <form id="workoutForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input type="text" id="memberName" placeholder="Mitglied Name" class="p-3 bg-slate-50 border rounded-lg" required>
+                <input type="text" id="exercise" placeholder="Übung (z.B. Squats)" class="p-3 bg-slate-50 border rounded-lg" required>
+                <div class="flex gap-2">
+                    <input type="number" id="weight" placeholder="kg" class="w-20 p-3 bg-slate-50 border rounded-lg" required>
+                    <input type="number" id="reps" placeholder="Reps" class="w-full p-3 bg-slate-50 border rounded-lg" required>
+                </div>
+                <button type="submit" class="bg-blue-600 text-white p-3 rounded-lg font-bold hover:bg-blue-700 transition-colors shadow-md shadow-blue-200">
+                    Speichern
+                </button>
+            </form>
+        </section>
+
+        <!-- Mitgliederliste & Trainingshistorie (Requirement: Mitglieder anzeigen / CRUD: Read, Update, Delete) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="text-lg font-bold text-slate-800">Aktive Trainingshistorie</h2>
+                <span id="counter" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">0 Einträge</span>
+            </div>
+            <table class="w-full text-left">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-4">Mitglied</th>
+                        <th class="px-6 py-4">Übung</th>
+                        <th class="px-6 py-4">Resultat</th>
+                        <th class="px-6 py-4">Aktion</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTable" class="divide-y divide-slate-100">
+                    <!-- Daten werden via JS eingefügt -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
